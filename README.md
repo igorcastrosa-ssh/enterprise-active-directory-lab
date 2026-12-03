@@ -308,96 +308,48 @@ Wazuh successfully detected file modifications and generated security events.
 
 ---
 
-# Troubleshooting and Lessons Learned
+## Active Directory Hardening & Security Assessment
 
-## Wazuh Agent Connection Issues
+Hardened a Windows Server 2022 Active Directory environment using Group Policy and selected CIS Benchmark recommendations.
 
-### Problem
+### Assessment Scope
 
-Windows agents were installed but initially did not appear in the Wazuh dashboard.
+- **Benchmark:** CIS Microsoft Windows Server 2022 v5.1.0
+- **Target:** Domain Controller (DC01)
+- **Scope:** 39 security configuration checks (36 CIS-referenced and 3 supplemental)
+- **Verification:** Custom PowerShell assessment script
 
-### Resolution
+The script evaluates effective security configurations, assigns PASS, FAIL, or ERROR results, and automatically exports CSV and JSON evidence.
 
-- Verified manager IP configuration
-- Checked agent registration
-- Restarted services
-- Validated network communication
+### Security Assessment Results
 
----
+| Metric | Before | After |
+|---|---:|---:|
+| Total checks | 39 | 39 |
+| Passed | 31 | Pending |
+| Failed | 8 | Pending |
+| Pass rate | 79.49% | Pending |
 
-## Missing Windows Security Events
+<img width="999" height="505" alt="AD-Hardening-Before" src="https://github.com/user-attachments/assets/38037a68-8213-4c0a-8016-ecd6a4f97cb3" />
 
-### Problem
 
-Certain security events were not appearing.
+<img width="514" height="219" alt="image" src="https://github.com/user-attachments/assets/19b35c01-4540-40de-95ba-bcfc0569c905" />
 
-### Resolution
 
-- Reviewed audit policies
-- Updated Group Policy settings
-- Generated test activity
-- Verified logs through Event Viewer and Wazuh
+### Security Remediation
 
----
+The initial assessment identified eight configuration gaps across LDAP signing, SMB signing, firewall configuration, and advanced audit policies.
 
-## VMware Networking Issues
+The remediation plan uses Group Policy to strengthen preventive controls and improve security visibility.
 
-### Problem
+### Security Evidence
 
-Virtual machines experienced communication issues.
+- PowerShell verification script
+- Before-and-after CSV and JSON assessment reports
+- Group Policy backups and configuration reports
+- Wazuh detection evidence
 
-### Resolution
-
-- Reviewed VMware network adapters
-- Verified static addressing
-- Tested DNS resolution
-- Confirmed connectivity between systems
-
----
-
-# Skills Demonstrated
-
-Through this project I practiced:
-
-## Active Directory
-
-- Domain deployment
-- User/group management
-- DNS administration
-- Group Policy configuration
-
-## Security Operations
-
-- SIEM deployment
-- Log analysis
-- Detection validation
-- Security event investigation
-
-## Windows Security
-
-- Audit policy configuration
-- Event ID analysis
-- Hardening techniques
-
-## Troubleshooting
-
-- Network debugging
-- Service troubleshooting
-- Configuration analysis
-
----
-
-# Future Improvements
-
-Planned improvements:
-
-- Add additional Windows endpoints
-- Create custom Wazuh detection rules
-- Integrate MITRE ATT&CK mappings
-- Automate attack simulations
-- Expand SOC monitoring capabilities
-
----
+The assessment measures a predefined subset of security configurations rather than full CIS Benchmark compliance.
 
 # Final Project Summary
 
