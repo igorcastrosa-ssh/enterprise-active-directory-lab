@@ -326,9 +326,9 @@ The script evaluates effective security configurations, assigns PASS, FAIL, or E
 | Metric | Before | After |
 |---|---:|---:|
 | Total checks | 39 | 39 |
-| Passed | 31 | Pending |
-| Failed | 8 | Pending |
-| Pass rate | 79.49% | Pending |
+| Passed | 31 | 39 |
+| Failed | 8 | 0 |
+| Pass rate | 79.49% | 100% |
 
 <img width="999" height="505" alt="AD-Hardening-Before" src="https://github.com/user-attachments/assets/38037a68-8213-4c0a-8016-ecd6a4f97cb3" />
 
