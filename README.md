@@ -321,6 +321,25 @@ Hardened a Windows Server 2022 Active Directory environment using Group Policy a
 
 The script evaluates effective security configurations, assigns PASS, FAIL, or ERROR results, and automatically exports CSV and JSON evidence.
 
+### Security Remediation
+
+Eight configuration gaps were identified and remediated through Group Policy, following the CIS Microsoft Windows Server 2022 v5.1.0 Level 1 Domain Controller recommendations.
+
+| CIS ID | Security Control | Before | After |
+|---|---|---|---|
+| 2.3.5.4 | LDAP Server Signing | Not Required | Required |
+| 2.3.8.1 | SMB Client Signing | Disabled | Enabled |
+| 9.1.2 | Domain Firewall Inbound | Allow | Block |
+| 17.1.3 | Kerberos Service Ticket Auditing | Disabled | Success and Failure |
+| 17.2.2 | Computer Account Management | Disabled | Success |
+| 17.4.2 | Directory Service Changes | Disabled | Success |
+| 17.5.6 | Special Logon Auditing | Disabled | Success |
+| 17.9.5 | System Integrity Auditing | Disabled | Success and Failure |
+
+All eight remediations passed automated post-remediation verification, improving the scoped assessment score by **20.51 percentage points**.
+
+These changes strengthened authentication security, reduced network exposure, and expanded security telemetry available for Wazuh monitoring.
+
 ### Security Assessment Results
 
 | Metric | Before | After |
@@ -344,12 +363,13 @@ The remediation plan uses Group Policy to strengthen preventive controls and imp
 
 ### Security Evidence
 
-- PowerShell verification script
-- Before-and-after CSV and JSON assessment reports
-- Group Policy backups and configuration reports
-- Wazuh detection evidence
+The assessment's script is available in the hardening folder(./hardening).
 
-The assessment measures a predefined subset of security configurations rather than full CIS Benchmark compliance.
+- Automated PowerShell verification script
+
+The assessment covers 36 CIS-referenced checks and 3 supplemental checks for SMBv2, Microsoft Defender Antivirus, and real-time protection.
+
+Results represent a predefined subset of security configurations rather than full CIS Benchmark compliance.
 
 # Final Project Summary
 
